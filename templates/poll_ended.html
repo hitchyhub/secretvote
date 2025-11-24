@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>投票は終了しました</title>
+</head>
+<body>
+    <h1>この投票は終了しました。</h1>
+    <p>{{ poll.question }}</p>
+    <p><a href="{{ url_for('results', poll_id=poll.id) }}">結果を見る</a></p>
+</body>
+</html>

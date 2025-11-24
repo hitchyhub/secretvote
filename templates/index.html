@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>投票サイト</title>
+</head>
+<body>
+    <h1>{{ question }}</h1>
+
+    <form method="post">
+        {% for choice in choices %}
+            <label>
+                <input type="radio" name="choice" value="{{ choice }}" required>
+                {{ choice }}
+            </label>
+            <br>
+        {% endfor %}
+        <br>
+        <button type="submit">投票する</button>
+    </form>
+
+    <p><a href="{{ url_for('result') }}">結果を見る</a></p>
+</body>
+</html>

@@ -1,0 +1,297 @@
+/* 全体の背景・フォント */
+body {
+    margin: 0;
+    padding: 0;
+    background: #fdfff4;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* 画面中央にカードを出す */
+.app-wrapper {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 16px;
+}
+
+/* カード本体 */
+.card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 24px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    padding: 24px 24px 32px;
+    box-sizing: border-box;
+}
+
+/* ロゴ風ヘッダー */
+.brand {
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+.brand-main {
+    color: #ff8566;
+    font-size: 26px;
+    letter-spacing: 0.1em;
+}
+.brand-sub {
+    font-size: 11px;
+    color: #ffac94;
+    margin-left: 6px;
+}
+
+/* セクションタイトルやラベル */
+h1 {
+    font-size: 20px;
+    margin: 0 0 16px;
+    color: #444;
+}
+h2 {
+    font-size: 16px;
+    margin: 24px 0 8px;
+    color: #666;
+}
+label,
+.section-label {
+    font-size: 13px;
+    color: #777;
+    display: block;
+    margin-bottom: 4px;
+}
+
+/* テキストエリア & インプット */
+textarea,
+input[type="text"],
+input[type="datetime-local"],
+select {
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 999px;
+    border: 1px solid #eee;
+    padding: 10px 14px;
+    font-size: 14px;
+    outline: none;
+    background: #fafafa;
+    transition: border 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+textarea {
+    border-radius: 16px;
+    resize: vertical;
+    min-height: 80px;
+}
+
+textarea:focus,
+input[type="text"]:focus,
+input[type="datetime-local"]:focus,
+select:focus {
+    background: #ffffff;
+    border-color: #ffb29a;
+    box-shadow: 0 0 0 2px rgba(255, 171, 145, 0.35);
+}
+
+/* 行の区切り線 */
+.divider {
+    height: 1px;
+    background: #f0e2dc;
+    margin: 20px 0;
+}
+
+/* 選択肢行 */
+.choice-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+.choice-row input[type="text"] {
+    flex: 1;
+}
+
+/* 追加ボタン（小） */
+.btn-small {
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 12px;
+    border: none;
+    background: #ffe3da;
+    color: #ff8566;
+    cursor: pointer;
+    font-weight: 600;
+}
+.btn-small:hover {
+    background: #ffd2c3;
+}
+
+/* メインボタン */
+.btn-primary {
+    width: 100%;
+    border-radius: 999px;
+    padding: 12px;
+    border: none;
+    background: #ff8566;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 24px;
+    box-shadow: 0 6px 12px rgba(255, 133, 102, 0.35);
+    transition: transform 0.1s, box-shadow 0.1s, background 0.1s;
+}
+.btn-primary:hover {
+    background: #ff7052;
+    transform: translateY(1px);
+    box-shadow: 0 4px 10px rgba(255, 133, 102, 0.25);
+}
+
+/* チェックボックス行 */
+.option-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 6px;
+}
+.option-row input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+}
+
+/* リンク */
+a {
+    color: #ff8566;
+    text-decoration: none;
+    font-size: 13px;
+}
+a:hover {
+    text-decoration: underline;
+}
+
+/* エラーメッセージ */
+.error {
+    color: #ff4b4b;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+/* 結果テーブル */
+.result-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 4px;
+    font-size: 13px;
+}
+.result-table th,
+.result-table td {
+    padding: 6px 4px;
+    text-align: left;
+}
+.result-table th {
+    color: #999;
+    border-bottom: 1px solid #f0e2dc;
+}
+.result-table td {
+    border-bottom: 1px solid #f7eee9;
+}
+
+/* 一覧テーブル */
+.list-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 12px;
+}
+.list-table th,
+.list-table td {
+    padding: 6px 4px;
+    border-bottom: 1px solid #f5e4dd;
+}
+.list-table th {
+    color: #999;
+}
+.status-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+}
+.status-open {
+    background: #e6f7ec;
+    color: #d59d69;
+}
+.status-closed {
+    background: #ffe3da;
+    color: #d45a3a;
+}
+
+/* グラフキャンバス */
+.chart-wrapper {
+    margin-top: 16px;
+}
+.sort-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.sort-pill {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    background: #f5e6df;
+    color: #c9915c;
+}
+
+.sort-pill-active {
+    background: #ff8566;
+    color: #fff;
+}
+
+.poll-card {
+    border-radius: 16px;
+    border: 1px solid #f1dfd7;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    background: #fffaf7;
+}
+
+.poll-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.poll-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #444;
+}
+
+.poll-meta {
+    font-size: 11px;
+    color: #999;
+    margin: 2px 0;
+}
+
+.poll-card-footer {
+    margin-top: 6px;
+    font-size: 12px;
+}
+
+/* 管理画面の小さなボタン風リンク */
+.btn-link {
+    border: none;
+    background: none;
+    padding: 0;
+    margin: 0;
+    color: #ff8566;
+    font-size: 12px;
+    cursor: pointer;
+}
+.btn-link:hover {
+    text-decoration: underline;
+}

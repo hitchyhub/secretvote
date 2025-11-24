@@ -1,0 +1,42 @@
+<!-- 投票済み画面 -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>投票済みです</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-wrapper">
+    <div class="card">
+        <div class="brand">
+            <span class="brand-main">SecretVote</span>
+            <span class="brand-sub">シークレットボート</span>
+        </div>
+
+        <h1>投票済みです</h1>
+
+        <p style="font-size:13px; color:#555; margin-top:12px;">
+            この投票には、すでにこの端末・ブラウザから投票済みです。
+        </p>
+
+        <p style="font-size:13px; color:#777; margin-top:8px;">
+            質問：{{ poll.question }}
+        </p>
+
+        <div class="divider"></div>
+
+        <p style="font-size:12px; color:#999;">
+            結果を確認するか、新しい投票を作成できます。
+        </p>
+
+        <p style="margin-top:12px; font-size:13px;">
+            <a href="{{ url_for('results', poll_id=poll.id) }}">この投票の結果を見る</a><br>
+            <a href="{{ url_for('list_polls') }}">投票一覧に戻る</a>
+            <a href="{{ url_for('create_poll') }}">新しい投票を作成する</a>
+        </p>
+    </div>
+</div>
+</body>
+</html>

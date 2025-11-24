@@ -1,0 +1,86 @@
+<!-- 管理画面 -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>管理画面 - 投票一覧</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-wrapper">
+    <div class="card">
+        <div class="brand">
+            <span class="brand-main">SecretVote</span>
+            <span class="brand-sub">シークレットボート 管理</span>
+        </div>
+
+        <h1>管理画面</h1>
+
+        <p style="font-size:12px; margin-bottom:12px;">
+            <a href="{{ url_for('create_poll') }}">新しい投票を作成</a> ／
+            <a href="{{ url_for('list_polls') }}">公開用の投票一覧</a> ／
+            <a href="{{ url_for('admin_logout') }}">ログアウト</a>
+        </p>
+
+        {% if polls %}
+            <table class="list-table">
+                <tr>
+                    <th>ID</th>
+                    <th>質問</th>
+                    <th>状態</th>
+                    <th>投票数</th>
+                    <th>終了日時</th>
+                    <th>操作</th>
+                </tr>
+                {% for p in polls %}
+                <tr>
+                    <td>{{ p.id }}</td>
+                    <td>{{ p.question }}</td>
+                    <td>
+                        {% if p.ended %}
+                            <span class="status-badge status-closed">終了</span>
+                        {% else %}
+                            <span class="status-badge status-open">受付中</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ p.total }}</td>
+                    <td>
+                        {% if p.end_time %}
+                            {{ p.end_time }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{{ url_for('vote', poll_id=p.id) }}">投票</a> ／
+                        <a href="{{ url_for('results', poll_id=p.id) }}">結果</a> ／
+                        <a href="{{ url_for('admin_export_poll', poll_id=p.id) }}">CSV</a> ／
+                        <form action="{{ url_for('admin_duplicate_poll', poll_id=p.id) }}"
+                              method="post" style="display:inline;">
+                            <button type="submit" class="btn-link"
+                                    onclick="return confirm('この投票を複製しますか？');">複製</button>
+                        </form> ／
+                        {% if not p.ended %}
+                            <form action="{{ url_for('admin_close_poll', poll_id=p.id) }}"
+                                  method="post" style="display:inline;">
+                                <button type="submit" class="btn-link"
+                                        onclick="return confirm('この投票を今すぐ終了しますか？');">終了</button>
+                            </form> ／
+                        {% endif %}
+                        <form action="{{ url_for('admin_delete_poll', poll_id=p.id) }}"
+                              method="post" style="display:inline;">
+                            <button type="submit" class="btn-link"
+                                    onclick="return confirm('この投票を削除しますか？');">削除</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <p style="font-size:13px; color:#999;">まだ投票はありません。</p>
+        {% endif %}
+    </div>
+</div>
+</body>
+</html>

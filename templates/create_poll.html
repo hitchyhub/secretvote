@@ -1,0 +1,281 @@
+<!-- <!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>投票を作成</title>
+</head> -->
+<!-- <body>
+    <h1>投票を作成</h1>
+
+    <p><a href="{{ url_for('list_polls') }}">公開中の投票一覧を見る</a> | <a href="{{ url_for('admin_home') }}">管理画面</a></p>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <form method="post">
+        <h3>質問内容</h3>
+        <div>
+            <label>質問内容を入力してください</label><br>
+            <textarea name="question" rows="3" cols="50" required
+                      placeholder="例）次回の勉強会で扱ってほしいテーマは？">{{ question or "" }}</textarea>
+        </div>
+
+        <hr>
+
+        <h3>選択肢</h3>
+        <p>少なくとも2つ以上入力してください。「＋選択肢を追加」で追加できます。</p>
+        <div id="choices">
+            {% if choices %}
+                {% for c in choices %}
+                    <div>{{ loop.index }}.
+                        <input type="text" name="choices" value="{{ c }}" placeholder="選択肢を入力">
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div>1. <input type="text" name="choices" placeholder="選択肢1"></div>
+                <div>2. <input type="text" name="choices" placeholder="選択肢2"></div>
+            {% endif %}
+        </div>
+        <button type="button" onclick="addChoice()">＋ 選択肢を追加</button>
+
+        <hr>
+
+        <h3>オプション</h3>
+
+        <div>
+            <label>
+                <input type="checkbox" name="has_end_time" id="has_end_time"
+                       {% if has_end_time %}checked{% endif %}
+                       onchange="toggleEndTime()">
+                終了日時を設定する
+            </label><br>
+            <small>チェックしない場合、手動で終了するまで投票可能です。</small><br>
+            <input type="datetime-local" name="end_time" id="end_time"
+                   {% if not has_end_time %}disabled{% endif %}
+                   value="{{ end_time_str or '' }}">
+        </div>
+
+        <div>
+            <label>
+                <input type="checkbox" name="allow_multi" {% if allow_multi %}checked{% endif %}>
+                複数選択を許可する
+            </label><br>
+            <small>ON の場合、チェックボックスで複数選択できます。</small>
+        </div>
+
+        <div>
+            <label>
+                <input type="checkbox" name="anonymous"
+                       {% if anonymous or anonymous is not defined %}checked{% endif %}>
+                匿名投票にする
+            </label><br>
+            <small>このサンプルでは実際のユーザー情報は扱っていないため、すべて匿名として扱われます。</small>
+        </div>
+
+        <div>
+            <label>
+                <input type="checkbox" name="allow_add_choice" {% if allow_add_choice %}checked{% endif %}>
+                投票者による選択肢追加を許可する
+            </label><br>
+            <small>ON の場合、投票画面から新しい選択肢を追加できます。</small>
+        </div>
+
+        <div>
+            <label>
+                <input type="checkbox" name="hide_results_until_end"
+                       {% if hide_results_until_end %}checked{% endif %}>
+                投票終了まで結果を非表示にする
+            </label><br>
+            <small>ON の場合、終了するまで結果画面に票数を表示しません。</small>
+        </div>
+
+        <br>
+        <button type="submit">完了</button>
+    </form>
+
+    <script>
+        function addChoice() {
+            const container = document.getElementById("choices");
+            const count = container.querySelectorAll('input[name="choices"]').length + 1;
+            const div = document.createElement("div");
+            div.innerHTML = count + '. <input type="text" name="choices" placeholder="選択肢' + count + '">';
+            container.appendChild(div);
+        }
+
+        function toggleEndTime() {
+            const cb = document.getElementById("has_end_time");
+            const input = document.getElementById("end_time");
+            input.disabled = !cb.checked;
+        }
+    </script>
+</body> -->
+<!-- <body>
+    <div class="container">
+
+        <h1>投票を作成</h1>
+
+        <p>
+            <a href="{{ url_for('list_polls') }}">投票一覧</a> /
+            <a href="{{ url_for('admin_home') }}">管理画面</a>
+        </p>
+
+        {% if error %}
+            <p style="color:red">{{ error }}</p>
+        {% endif %}
+
+        <form method="post">
+
+            <h3>質問内容</h3>
+            <textarea name="question" rows="3" placeholder="質問内容を入力">{{ question or "" }}</textarea>
+
+            <hr>
+
+            <h3>選択肢</h3>
+            <div id="choices">
+                {% for c in choices or ["", ""] %}
+                    <div class="choice-item">
+                        <input type="text" name="choices" value="{{ c }}" placeholder="選択肢">
+                    </div>
+                {% endfor %}
+            </div>
+
+            <button type="button" onclick="addChoice()">＋ 選択肢を追加</button>
+
+            <hr>
+
+            <h3>オプション</h3>
+
+            <label class="checkbox-label">
+                <input type="checkbox" name="has_end_time" id="has_end_time" {% if has_end_time %}checked{% endif %} onchange="toggleEndTime()">
+                終了日時を設定する
+            </label>
+            <input type="datetime-local" name="end_time" id="end_time" {% if not has_end_time %}disabled{% endif %} value="{{ end_time_str }}">
+
+            <label class="checkbox-label"><input type="checkbox" name="allow_multi" {% if allow_multi %}checked{% endif %}> 複数選択を許可</label>
+            <label class="checkbox-label"><input type="checkbox" name="anonymous" {% if anonymous %}checked{% endif %}> 匿名投票</label>
+            <label class="checkbox-label"><input type="checkbox" name="allow_add_choice" {% if allow_add_choice %}checked{% endif %}> 選択肢の追加を許可</label>
+            <label class="checkbox-label"><input type="checkbox" name="hide_results_until_end" {% if hide_results_until_end %}checked{% endif %}> 結果を終了まで非表示</label>
+
+            <button type="submit">完了</button>
+        </form>
+
+    </div>
+</body>
+
+</html> -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>投票を作成</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-wrapper">
+    <div class="card">
+        <div class="brand">
+            <span class="brand-main">SecretVote</span>
+            <span class="brand-sub">シークレットボート</span>
+        </div>
+
+        <h1>投票を作成</h1>
+
+        <p style="font-size:12px; color:#999; margin-bottom:12px;">
+            質問内容・選択肢・オプションを設定して投票を作成します。
+        </p>
+
+        <p style="font-size:12px; margin-bottom:16px;">
+            <a href="{{ url_for('list_polls') }}">投票一覧を見る</a> ／
+            <a href="{{ url_for('admin_home') }}">管理画面</a>
+        </p>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="post">
+            <h2>質問内容</h2>
+            <label class="section-label">質問内容を入力してください</label>
+            <textarea name="question" placeholder="例）次回の旅行先はどこにしますか？">{{ question or "" }}</textarea>
+
+            <div class="divider"></div>
+
+            <h2>選択肢</h2>
+            <div id="choices">
+                {% if choices %}
+                    {% for c in choices %}
+                        <div class="choice-row">
+                            <input type="text" name="choices" value="{{ c }}" placeholder="選択肢を入力">
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="choice-row">
+                        <input type="text" name="choices" placeholder="選択肢1">
+                    </div>
+                    <div class="choice-row">
+                        <input type="text" name="choices" placeholder="選択肢2">
+                    </div>
+                {% endif %}
+            </div>
+            <button type="button" class="btn-small" onclick="addChoice()">＋　選択肢を追加</button>
+
+            <div class="divider"></div>
+
+            <h2>オプション</h2>
+
+            <div class="option-row">
+                <input type="checkbox" name="has_end_time" id="has_end_time"
+                       {% if has_end_time %}checked{% endif %}
+                       onchange="toggleEndTime()">
+                <span>終了日時を設定する</span>
+            </div>
+            <input type="datetime-local" name="end_time" id="end_time"
+                   {% if not has_end_time %}disabled{% endif %}
+                   value="{{ end_time_str or '' }}">
+
+            <div class="option-row">
+                <input type="checkbox" name="allow_multi" {% if allow_multi %}checked{% endif %}>
+                <span>複数選択を許可する</span>
+            </div>
+
+            <div class="option-row">
+                <input type="checkbox" name="anonymous"
+                       {% if anonymous or anonymous is not defined %}checked{% endif %}>
+                <span>匿名投票にする</span>
+            </div>
+
+            <div class="option-row">
+                <input type="checkbox" name="allow_add_choice" {% if allow_add_choice %}checked{% endif %}>
+                <span>投票者による選択肢追加を許可</span>
+            </div>
+
+            <div class="option-row">
+                <input type="checkbox" name="hide_results_until_end"
+                       {% if hide_results_until_end %}checked{% endif %}>
+                <span>投票終了まで結果を非表示</span>
+            </div>
+
+            <button type="submit" class="btn-primary">投票を作成</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function addChoice() {
+        const container = document.getElementById("choices");
+        const div = document.createElement("div");
+        div.className = "choice-row";
+        div.innerHTML = '<input type="text" name="choices" placeholder="選択肢を追加">';
+        container.appendChild(div);
+    }
+
+    function toggleEndTime() {
+        const cb = document.getElementById("has_end_time");
+        const input = document.getElementById("end_time");
+        input.disabled = !cb.checked;
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!-- 投票画面 -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>投票一覧</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-wrapper">
+    <div class="card">
+        <div class="brand">
+            <span class="brand-main">SecretVote</span>
+            <span class="brand-sub">シークレットボート</span>
+        </div>
+
+        <h1>投票一覧</h1>
+
+        <p style="font-size:12px; margin-bottom:12px;">
+            <a href="{{ url_for('create_poll') }}">新しい投票を作成</a> ／
+            <a href="{{ url_for('admin_home') }}">管理画面</a>
+        </p>
+
+        <div class="sort-tabs">
+            <a href="{{ url_for('list_polls', sort='latest') }}"
+               class="sort-pill {% if sort_mode == 'latest' %}sort-pill-active{% endif %}">
+                新しい順
+            </a>
+            <a href="{{ url_for('list_polls', sort='status') }}"
+               class="sort-pill {% if sort_mode == 'status' %}sort-pill-active{% endif %}">
+                状態順（受付中 → 終了）
+            </a>
+        </div>
+
+        {% if polls %}
+            <div style="margin-top:12px;">
+                {% for p in polls %}
+                    <div class="poll-card">
+                        <div class="poll-card-header">
+                            <span class="poll-title">{{ p.question }}</span>
+                            {% if p.ended %}
+                                <span class="status-badge status-closed">終了</span>
+                            {% else %}
+                                <span class="status-badge status-open">受付中</span>
+                            {% endif %}
+                        </div>
+                        <div class="poll-card-body">
+                            <p class="poll-meta">
+                                ID: {{ p.id }} ／ 投票数: {{ p.total }}
+                            </p>
+                            {% if p.end_time %}
+                                <p class="poll-meta">終了日時：{{ p.end_time }}</p>
+                            {% endif %}
+                        </div>
+                        <div class="poll-card-footer">
+                            <a href="{{ url_for('vote', poll_id=p.id) }}">投票ページ</a> ／
+                            <a href="{{ url_for('results', poll_id=p.id) }}">結果を見る</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p style="font-size:13px; color:#999;">まだ投票はありません。</p>
+        {% endif %}
+    </div>
+</div>
+</body>
+</html>

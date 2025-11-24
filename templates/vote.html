@@ -1,0 +1,166 @@
+<!-- <!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>投票 - {{ poll.question }}</title>
+</head>
+<body>
+     <div class="container"></div>
+    <h1>{{ poll.question }}</h1>
+
+    {% if poll.end_time %}
+        <p>終了日時：{{ poll.end_time }}</p>
+    {% endif %}
+
+    {% if poll.anonymous %}
+        <p>この投票は匿名です。</p>
+    {% else %}
+        <p>この投票は匿名ではありません。（※サンプルでは実質すべて匿名です）</p>
+    {% endif %}
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <form method="post">
+        <ul>
+            {% for c in poll.choices %}
+                <li>
+                    {% if poll.allow_multi %}
+                        <label>
+                            <input type="checkbox" name="choice" value="{{ c }}">
+                            {{ c }}
+                        </label>
+                    {% else %}
+                        <label>
+                            <input type="radio" name="choice" value="{{ c }}">
+                            {{ c }}
+                        </label>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+
+        {% if poll.allow_add_choice %}
+            <p>
+                新しい選択肢を追加：
+                <input type="text" name="new_choice" placeholder="選択肢を入力">
+            </p>
+        {% endif %}
+
+        <button type="submit">投票する</button>
+    </form>
+
+    <p>
+        <a href="{{ url_for('results', poll_id=poll.id) }}">結果を見る</a>
+        （設定によっては終了まで表示されません）
+    </p>
+</body>
+</html> -->
+
+<!-- 投票画面 -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>投票 - {{ poll.question }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-wrapper">
+    <div class="card">
+        <div class="brand">
+            <span class="brand-main">SecretVote</span>
+            <span class="brand-sub">シークレットボート</span>
+        </div>
+
+        <h1>投票</h1>
+        <p style="font-size:13px; color:#555;">{{ poll.question }}</p>
+
+        {% if poll.end_time %}
+            <p style="font-size:12px; color:#999;">終了日時：{{ poll.end_time }}</p>
+        {% endif %}
+
+        {% if poll.anonymous %}
+            <p style="font-size:12px; color:#999;">この投票は匿名として扱われます。</p>
+        {% endif %}
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="post">
+            <h2>選択肢</h2>
+            <div>
+                {% for c in poll.choices %}
+                    <div class="option-row">
+                        {% if poll.allow_multi %}
+                            <input type="checkbox" name="choice" value="{{ c }}">
+                        {% else %}
+                            <input type="radio" name="choice" value="{{ c }}">
+                        {% endif %}
+                        <span>{{ c }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+
+            {% if poll.allow_add_choice %}
+                <div class="divider"></div>
+                <h2>選択肢の追加</h2>
+                <input type="text" name="new_choice" placeholder="新しい選択肢を入力">
+            {% endif %}
+
+            <button type="submit" class="btn-primary">投票する</button>
+        </form>
+
+        <p style="margin-top:12px; font-size:12px;">
+            <a href="{{ url_for('results', poll_id=poll.id) }}">結果を見る</a>
+            （設定によっては終了まで表示されません）
+        </p>
+
+        {% if poll.end_time %}
+        <script>
+            // 終了時刻（サーバー時刻）を JS に渡す
+            const endTimeStr = "{{ poll.end_time.isoformat() }}";
+            const endTime = new Date(endTimeStr);
+
+            function updateCountdown() {
+                const now = new Date();
+                let diff = endTime - now;
+                const el = document.getElementById("countdown");
+
+                if (!el) return;
+
+                if (diff <= 0) {
+                    el.textContent = "投票は終了しました。結果画面に移動します…";
+                    // 少し待ってからリロード（＝/poll/<id> に再アクセス → 結果へリダイレクト）
+                    setTimeout(() => location.reload(), 2000);
+                    return;
+                }
+
+                const sec = Math.floor(diff / 1000) % 60;
+                const min = Math.floor(diff / (1000 * 60)) % 60;
+                const hr  = Math.floor(diff / (1000 * 60 * 60));
+
+                el.textContent = `終了まで：${hr}時間 ${min}分 ${sec}秒`;
+            }
+
+            document.addEventListener("DOMContentLoaded", () => {
+                const wrap = document.querySelector(".card");
+                const p = document.createElement("p");
+                p.id = "countdown";
+                p.style.fontSize = "12px";
+                p.style.color = "#ff8566";
+                p.style.marginTop = "8px";
+                wrap.insertBefore(p, wrap.children[wrap.children.length - 1]); // フッターの少し上あたりに表示
+                updateCountdown();
+                setInterval(updateCountdown, 1000);
+            });
+        </script>
+        {% endif %}
+
+    </div>
+</div>
+</body>
+</html>
