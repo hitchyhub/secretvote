@@ -26,6 +26,9 @@ from flask import (
 )
 # ↑ ここに os の import を足すのをお忘れなく
 
+import os
+from flask import Flask, render_template, request, redirect, url_for, session, Response
+# ↑ os をインポートしていることを確認
 
 app = Flask(__name__)
 
